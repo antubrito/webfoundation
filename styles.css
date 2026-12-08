@@ -1,0 +1,308 @@
+/* =====================================
+   GENERAL
+===================================== */
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #050510;
+  color: #ffffff;
+  margin: 0;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+  background-color: #242C42;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+  position: relative;
+  padding: 15px;
+}
+
+.logo {
+  height: 45px;
+  width: auto;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: #35c9ed;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.navbar ul {
+  display: none;
+  flex-direction: column;
+  list-style-type: none;
+  gap: 20px;
+  padding: 20px;
+  margin: 0;
+
+  background-color: rgba(36, 44, 66, 0.7);
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.navbar ul.active {
+  display: flex;
+}
+
+.navbar li {
+  margin: 0 20px 0 0;
+  background-color: transparent;
+}
+
+.navbar li:hover {
+  color: #35c9ed;
+  cursor: pointer;
+  background-color: #242C42;
+}
+
+
+/* =====================================
+   MAIN GRID
+===================================== */
+
+.container-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding: 20px;
+ 
+}
+
+
+/* =====================================
+   PROJECT SECTION
+===================================== */
+
+.project-section {
+  width: 100%;
+  padding: 20px;
+  border : 1px solid #4e9ad4;
+}
+
+.project-card {
+  width: 100%;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin: 0 auto;
+}
+
+.project-card h2 {
+  font-size: 22px;
+}
+
+.project-card p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+/* =====================================
+   CONTACT SECTION
+===================================== */
+
+.contact-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #4e9ad4;
+}
+
+.titles {
+  font-size: 25px;
+  font-weight: bold;
+  color: #4e9ad4;
+  text-align: center;
+}
+
+.contact-section form {
+  width: 100%;
+}
+
+.label {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  color: #f0ecec;
+  margin-bottom: 5px;
+}
+
+.contact-section input,
+.contact-section select,
+.contact-section textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.textareavalues {
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+}
+
+.subject option {
+  padding: 1px;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+  background-color: #18496d;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #1d263f;
+  color: rgb(75, 223, 223);
+}
+
+.btn:active {
+  border: 5px dotted #8196d1;
+}
+
+.btn:focus {
+  outline: 2px solid #0d7fa8;
+}
+
+
+/* =====================================
+   LAPTOP AND DESKTOP
+===================================== */
+
+@media (min-width: 768px) {
+
+  /* MAIN GRID */
+
+  .container-grid {
+    grid-template-columns:  1.15fr  0.85fr;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    
+  }
+
+
+  /* NAVBAR */
+
+  .menu-btn {
+    display: none;
+  }
+
+  .navbar ul {
+    display: flex;
+    flex-direction: row;
+    position: static; 
+    width: auto;
+    background-color: transparent;
+    padding: 0;
+    gap: 30px;
+    margin: 0;
+    font-size: 25px;
+  }
+
+
+
+  /* PROJECT */
+
+ .project-section {
+   width: 100%;
+   padding: 50px;
+   border: 1px solid #4e9ad4;
+   height: 100%;
+ }
+
+
+
+  .project-card img {
+    width: 100%;
+    border-radius: 40px;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .project-card h2 {
+    font-size: 28px;
+  }
+
+  .project-card p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+
+  /* CONTACT */
+
+  .contact-section {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .contact-section .titles {
+    font-size: 30px;
+    margin-bottom: 25px;
+  }
+
+  .contact-section form {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Cambiado a columna para dispositivos más grandes */
+    gap: 12px;
+  }
+
+  .contact-section .label {
+    font-size: 18px;
+  }
+
+  .contact-section input,
+  .contact-section select,
+  .contact-section textarea {
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  .contact-section textarea {
+    min-height: 150px;
+  }
+
+  .contact-section .btn {
+    width: 150px;
+    padding: 13px;
+  }
+
+}

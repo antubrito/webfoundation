@@ -5,40 +5,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js"></script>
+
 </head>
 
-<body>
-  <header>
+<header>
+  <nav class="navbar">
+    <img class="logo" src="/img/brito.png" alt="logo">
 
-    <p>CONTACT ME</p>
-  </header>
+    <button class="menu-btn" onclick=toggleMenu()>
+      ☰
+    </button>
+
+    <ul id="menu">
+      <li>Home </li>
+      <li> Project</li>
+      <li> Contact</li>
+    </ul>
+  </nav>
+
+</header>
+
+
+<body>
+
 
   <main>
-    <section>
-      <img src="profile.jpg" alt="profile" width="200" height="200" >
-      <form>
-        <label for="name"> Name:</label>
-        <input type="text" id="name" name="name" required>
-        <br>
-        <br>
+    <div class="container-grid">
+      <section class="project-section" id="project">
+        <article class="project-card">
+          <img class="projectImg" src="/img/project.png " alt="AI Health Assistant project">
+          <h2>AI Medical Assistant</h2>
 
-        <label for="email"> Email:</label>
-        <input type="email" id="email" name="email" required>
-        <br>
-        <br>
-        <label for="message"> Message:</label>
-        <br>
-        <textarea id="message" name="message" rows="4" cols="50"></textarea>
+          <p>
+            An intelligent healthcare platform designed to
+            support medical professionals by organizing
+            patient information, assisting with clinical
+            documentation, and improving daily workflows.
+          </p>
+          <button class="btn" type="button">
+            View Project →
+          </button>
+        </article>
+      </section>
 
-<br>
-<br>
-        <button type="submit">Submit</button>
+      <section class="contact-section">
+        <h1 class="titles">CONTACT US</h1>
+        <form>
 
-      </form>
 
-     
 
-    </section>
+          <label class="label" for="name" placeholder="Name"> Name:</label>
+          <input type="text" id="name" name="name" required>
+          <br>
+          <br>
+
+          <label class="label" for="email"> Email:</label>
+          <input type="email" id="email" name="email" placeholder="Example: email@gmail.com" required>
+          <br>
+          <br>
+          <label class="label" for="subject"> Subject :</label>
+
+          <select id="subject" name="subject">
+            <option value="">Select Subject</option>
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="AI Products">AI Products</option>
+            <option value="Question"> Question</option>
+          </select>
+          <br>
+          <br>
+          <label class="label" for="message"> Message:</label>
+          <br>
+
+          <textarea class="textareavalues" id="message" name="message" rows="4" placeholder="Message"></textarea>
+
+          <br>
+          <br>
+          <button class="btn" type="submit">Send →</button>
+        </form>
+
+      </section>
+
+    </div>
+
 
 
   </main>
