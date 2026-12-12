@@ -116,11 +116,15 @@ function searchProjects() {
 searchInput.addEventListener("input", searchProjects);
 
 // Mostrar todos los proyectos al iniciar
-window.addEventListener("load", displayProjects);
+window.addEventListener("load", () => displayProjects());
 
+// Permitir que el HTML acceda a la función
 window.searchProjects = searchProjects;
 
+// Mostrar proyectos inmediatamente
 displayProjects();
+
+
 
 
 
