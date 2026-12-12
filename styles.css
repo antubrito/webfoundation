@@ -13,6 +13,10 @@ body {
   margin: 0;
 }
 
+.color_project {
+
+  color: #ffffff;
+}
 
 /* =====================================
    NAVBAR
@@ -80,12 +84,12 @@ body {
    MAIN GRID
 ===================================== */
 
-.container-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+.container-flex {
+  display: flex;
+  flex-direction: column;
   gap: 30px;
   padding: 20px;
- 
+
 }
 
 
@@ -95,12 +99,23 @@ body {
 
 .project-section {
   width: 100%;
-  padding: 20px;
-  border : 1px solid #4e9ad4;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Grid de las tarjetas dinámicas */
+#container_project {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  width: 100%;
 }
 
 .project-card {
   width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #4e9ad4;
 }
 
 .project-card img {
@@ -119,6 +134,13 @@ body {
   font-size: 15px;
   line-height: 1.5;
 }
+
+.titles {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 35px;
+}
+
 
 
 /* =====================================
@@ -205,17 +227,16 @@ body {
 
   /* MAIN GRID */
 
-  .container-grid {
-    grid-template-columns:  1.15fr  0.85fr;
-    align-items: center;
-    gap: 50px;
-    width: 100%;
-    max-width: 1550px;
-    margin: 0 auto;
-    padding: 80px 20px;
-    
-  }
+  /* GRID PRINCIPAL: PROJECTS + CONTACT */
 
+  .container-flex {
+    display: grid;
+    grid-template-columns: 1.9fr 0.85fr;
+    align-items: stretch;
+    gap: 35px;
+    width: 100%;
+    padding: 60px 30px;
+  }
 
   /* NAVBAR */
 
@@ -226,7 +247,7 @@ body {
   .navbar ul {
     display: flex;
     flex-direction: row;
-    position: static; 
+    position: static;
     width: auto;
     background-color: transparent;
     padding: 0;
@@ -239,12 +260,23 @@ body {
 
   /* PROJECT */
 
- .project-section {
-   width: 100%;
-   padding: 50px;
-   border: 1px solid #4e9ad4;
-   height: 100%;
- }
+
+  /* PROJECTS */
+
+  .project-section {
+    width: 100%;
+    max-width: none;
+    padding: 20px;
+  }
+
+
+
+  #container_project {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+  }
 
 
 
@@ -267,9 +299,13 @@ body {
 
   /* CONTACT */
 
+  /* CONTACT */
+
   .contact-section {
     width: 100%;
+    height: 100%;
     padding: 20px;
+    align-items: stretch;
   }
 
   .contact-section .titles {
@@ -280,7 +316,8 @@ body {
   .contact-section form {
     width: 100%;
     display: flex;
-    flex-direction: column; /* Cambiado a columna para dispositivos más grandes */
+    flex-direction: column;
+    /* Cambiado a columna para dispositivos más grandes */
     gap: 12px;
   }
 
